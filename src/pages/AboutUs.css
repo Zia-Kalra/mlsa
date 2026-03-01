@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap');
+
+.about-container {
+    min-height: 100vh;
+    background-color: #0f172a;
+    /* Deep navy bluish */
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Subtle background texture */
+.about-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.about-content {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    gap: 80px;
+    align-items: center;
+    z-index: 1;
+}
+
+.about-text-section {
+    flex: 1;
+    text-align: center;
+    animation: fadeInDown 1s ease-out;
+}
+
+.timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 700;
+    margin: 0;
+    color: #fff;
+    letter-spacing: -2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.timeline-year::before,
+.timeline-year::after {
+    content: "";
+    width: 40px;
+    height: 4px;
+    background-color: #3b82f6;
+    /* Accent blue */
+    display: inline-block;
+}
+
+.timeline-date {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    margin-top: 15px;
+    margin-bottom: 50px;
+    color: #3b82f6;
+}
+
+.about-description {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: #94a3b8;
+    margin: 0 auto 50px;
+    max-width: 520px;
+    text-align: justify;
+    font-weight: 400;
+}
+
+.separator-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background-color: #334155;
+    border-radius: 50%;
+}
+
+.team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #f1f5f9;
+    font-weight: 700;
+}
+
+.about-image-section {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: scaleIn 1.2s ease-out;
+}
+
+.image-glow {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
+    z-index: 0;
+    filter: blur(40px);
+}
+
+.team-image-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 800px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Base hand-torn shape */
+    clip-path: polygon(1% 1%, 99% 0%, 100% 15%, 98% 50%, 100% 85%, 99% 100%, 1% 99%, 0% 85%, 2% 50%, 0% 15%);
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+    overflow: visible;
+}
+
+/* Symmetrical Grainy Brush - Right Side */
+.team-image-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -5%;
+    right: -100px;
+    /* Mirrored offset from left */
+    width: 250px;
+    height: 110%;
+    background-color: #0f172a;
+    /* Match background navy */
+    z-index: 10;
+    pointer-events: none;
+
+    /* Using the high-quality brush mask */
+    -webkit-mask-image: url('../assets/brush_mask_v3.png');
+    mask-image: url('../assets/brush_mask_v3.png');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-mode: luminance;
+    mask-mode: luminance;
+
+    /* Flip horizontally for biological symmetry */
+    transform: scaleX(-1);
+}
+
+/* Specific Grainy Brush Overlap - Left Side */
+.team-image-wrapper::after {
+    content: "";
+    position: absolute;
+    top: -5%;
+    left: -100px;
+    /* Moved left as requested to clear boundary */
+    width: 250px;
+    height: 110%;
+    background-color: #0f172a;
+    /* Paint color */
+    z-index: 10;
+    pointer-events: none;
+
+    /* Grainy Brush Mask (White on Black) */
+    -webkit-mask-image: url('../assets/brush_mask_v3.png');
+    mask-image: url('../assets/brush_mask_v3.png');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-mode: luminance;
+    mask-mode: luminance;
+}
+
+.team-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    /* Full group visibility */
+    filter: contrast(1.1) brightness(0.9);
+    transition: transform 0.6s ease;
+}
+
+.team-image:hover {
+    transform: scale(1.02);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-content {
+        flex-direction: column-reverse;
+        gap: 60px;
+    }
+
+    .timeline-year {
+        font-size: 4.5rem;
+    }
+
+    .team-name {
+        font-size: 2.2rem;
+    }
+}
